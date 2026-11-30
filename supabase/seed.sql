@@ -64,13 +64,13 @@ select
   'Sample client. Not a real business.'
 from (
   values
-    ('20000000-0000-4000-8000-000000000001'::uuid, 'Sample Coffee Co', 'MM-SCC-1001', 'Food and drink', 'active',
+    ('20000000-0000-4000-8000-000000000001'::uuid, 'Sample Coffee Co', 'MM-SCC-1001', 'Food & Beverage', 'active',
       '10000000-0000-4000-8000-000000000002'::uuid, date '2026-09-01', 'Sample Coffee Contact', 'Owner',
       'client.coffee@example.com', '+267 7100 0001', array['facebook', 'instagram'], 'visibility'),
-    ('20000000-0000-4000-8000-000000000002'::uuid, 'Demo Fitness Studio', 'MM-DFS-1002', 'Health and fitness', 'onboarding',
+    ('20000000-0000-4000-8000-000000000002'::uuid, 'Demo Fitness Studio', 'MM-DFS-1002', 'Health, Beauty & Fitness', 'onboarding',
       '10000000-0000-4000-8000-000000000002'::uuid, null, 'Demo Fitness Contact', 'Manager',
       'demo.fitness@example.com', '+267 7100 0002', array['instagram', 'facebook'], 'engagement'),
-    ('20000000-0000-4000-8000-000000000003'::uuid, 'Example Auto Parts', 'MM-EAP-1003', 'Retail', 'active',
+    ('20000000-0000-4000-8000-000000000003'::uuid, 'Example Auto Parts', 'MM-EAP-1003', 'Automotive', 'active',
       '10000000-0000-4000-8000-000000000003'::uuid, date '2026-08-01', 'Example Auto Contact', 'Marketing lead',
       'example.auto@example.com', '+267 7100 0003', array['facebook', 'instagram'], 'results')
 ) as c(id, name, code, industry, status, ae, start_date, contact, contact_role, contact_email, phone, platforms, goal)

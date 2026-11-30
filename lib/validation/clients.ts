@@ -18,6 +18,36 @@ const optionalDate = z
   .nullable()
   .optional();
 
+// Midas Media's target sectors. Must match clients_industry_sector_check in the database.
+export const SECTORS = [
+  "Creative, Media & Marketing",
+  "Telecoms & Technology",
+  "Government & Parastatals",
+  "Mining & Energy",
+  "Education",
+  "Health, Beauty & Fitness",
+  "Financial Services",
+  "Professional & Business Services",
+  "Retail",
+  "FMCG",
+  "Food & Beverage",
+  "Hospitality & Accommodation",
+  "Events",
+  "Property & Real Estate",
+  "Construction & Engineering",
+  "Automotive",
+  "Transport & Logistics",
+  "NGOs & Development",
+] as const;
+
+const optionalSector = z
+  .string()
+  .trim()
+  .transform((v) => (v === "" ? null : v))
+  .pipe(z.enum(SECTORS, { error: "Choose a sector from the list." }).nullable())
+  .nullable()
+  .optional();
+
 export const PLATFORMS = [
   "facebook",
   "instagram",
@@ -42,7 +72,7 @@ export const newClientSchema = z.object({
     .trim()
     .min(1, { error: "Enter the business name." })
     .max(120),
-  industry: optionalText(120),
+  industry: optionalSector,
   contactName: optionalText(120),
   contactEmail: z
     .string()
@@ -62,7 +92,7 @@ export const clientRecordSchema = z.object({
     .trim()
     .min(1, { error: "Enter the business name." })
     .max(120),
-  industry: optionalText(120),
+  industry: optionalSector,
   contactName: optionalText(120),
   contactRole: optionalText(120),
   contactEmail: z

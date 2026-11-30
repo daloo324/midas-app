@@ -31,7 +31,7 @@ const CLIENTS = [
   {
     code: "MM-SCC-1001",
     name: "Sample Coffee Co",
-    industry: "Food and drink",
+    industry: "Food & Beverage",
     status: "active",
     ae: "ae.one@example.com",
     start: "2026-09-01",
@@ -45,7 +45,7 @@ const CLIENTS = [
   {
     code: "MM-DFS-1002",
     name: "Demo Fitness Studio",
-    industry: "Health and fitness",
+    industry: "Health, Beauty & Fitness",
     status: "onboarding",
     ae: "ae.one@example.com",
     start: null,
@@ -59,7 +59,7 @@ const CLIENTS = [
   {
     code: "MM-EAP-1003",
     name: "Example Auto Parts",
-    industry: "Retail",
+    industry: "Automotive",
     status: "active",
     ae: "ae.two@example.com",
     start: "2026-08-01",

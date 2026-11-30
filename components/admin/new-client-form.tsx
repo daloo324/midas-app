@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { createClientAction } from "@/app/admin/clients/actions";
 import { FieldError, FormMessage } from "@/components/shared/form-message";
+import { SectorSelect } from "@/components/admin/sector-select";
 import { SubmitButton } from "@/components/shared/submit-button";
 import { initialState } from "@/lib/auth/action-state";
 import { formatMoney } from "@/lib/format";
@@ -27,8 +28,9 @@ export function NewClientForm({
           <FieldError state={state} name="name" />
         </label>
         <label className="f">
-          Industry
-          <input className="field" type="text" name="industry" />
+          Sector
+          <SectorSelect />
+          <FieldError state={state} name="industry" />
         </label>
         <label className="f">
           Contact name
