@@ -94,6 +94,17 @@ describe("client forms", () => {
     expect(r.contactEmail).toBeNull();
   });
 
+  it("accepts a listed sector and rejects anything else", () => {
+    const base = { name: "Shop", contactEmail: "", ...ids };
+    expect(
+      newClientSchema.parse({ ...base, industry: "Food & Beverage" }).industry,
+    ).toBe("Food & Beverage");
+    expect(
+      newClientSchema.safeParse({ ...base, industry: "Food and drink" })
+        .success,
+    ).toBe(false);
+  });
+
   it("rejects a bad contact email", () => {
     expect(
       newClientSchema.safeParse({ name: "Shop", contactEmail: "nope", ...ids })

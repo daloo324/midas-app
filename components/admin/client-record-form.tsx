@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { updateClientRecordAction } from "@/app/admin/clients/actions";
 import { FieldError, FormMessage } from "@/components/shared/form-message";
+import { SectorSelect } from "@/components/admin/sector-select";
 import { SubmitButton } from "@/components/shared/submit-button";
 import { initialState } from "@/lib/auth/action-state";
 import { PLATFORMS, PLATFORM_LABELS } from "@/lib/validation/clients";
@@ -41,13 +42,9 @@ export function ClientRecordForm({ client }: { client: ClientRecord }) {
           <FieldError state={state} name="name" />
         </label>
         <label className="f">
-          Industry
-          <input
-            className="field"
-            type="text"
-            name="industry"
-            defaultValue={client.industry ?? ""}
-          />
+          Sector
+          <SectorSelect defaultValue={client.industry} />
+          <FieldError state={state} name="industry" />
         </label>
         <label className="f">
           Decision maker
